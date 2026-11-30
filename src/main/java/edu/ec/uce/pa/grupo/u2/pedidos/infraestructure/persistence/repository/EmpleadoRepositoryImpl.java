@@ -1,5 +1,8 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
+import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Empleado;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.EmpleadoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -18,8 +21,9 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository{
     }
 
     @Override
-    public Empleado read(Integer id) {
-        return this.entityManager.find(Empleado.class, id);
+    public Optional<Empleado> read(Integer id) {
+        Empleado empleado = this.entityManager.find(Empleado.class, id);
+        return Optional.ofNullable(empleado);
     }
 
     @Override
@@ -29,7 +33,7 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository{
 
     @Override
     public void delete(Integer id) {
-        Empleado empleado = this.read(id);
+        Optional<Empleado> empleado = this.read(id);
         this.entityManager.remove(empleado);
     }
 

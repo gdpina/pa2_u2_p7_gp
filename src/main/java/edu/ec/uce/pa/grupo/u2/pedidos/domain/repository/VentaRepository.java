@@ -1,5 +1,7 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Venta;
 
 public interface VentaRepository {
@@ -8,7 +10,7 @@ public interface VentaRepository {
     public void created(Venta venta);
 
     //Read
-    public Venta read(Integer id);
+    public Optional<Venta> read(Integer id);
     
     //Update
     public void update(Venta venta);

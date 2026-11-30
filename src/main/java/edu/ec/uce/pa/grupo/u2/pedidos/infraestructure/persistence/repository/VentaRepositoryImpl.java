@@ -1,5 +1,7 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Venta;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.VentaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -18,8 +20,9 @@ public class VentaRepositoryImpl implements VentaRepository{
     }
 
     @Override
-    public Venta read(Integer id) {
-        return this.entityManager.find(Venta.class, id);
+    public Optional<Venta> read(Integer id) {
+        Venta venta = this.entityManager.find(Venta.class, id);
+        return Optional.ofNullable(venta);
     }
 
     @Override
@@ -29,7 +32,7 @@ public class VentaRepositoryImpl implements VentaRepository{
 
     @Override
     public void delete(Integer id) {
-        Venta venta = this.read(id);
+        Optional<Venta> venta = this.read(id);
         this.entityManager.remove(venta);
     }
 

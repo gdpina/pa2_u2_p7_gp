@@ -1,5 +1,7 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -17,7 +19,7 @@ public class ClienteService {
        this.clienteRepository.created(cliente);
     }
 
-    public Cliente buscarPorId(Integer id){
+    public Optional<Cliente> buscarPorId(Integer id){
         return this.clienteRepository.read(id);
     }
 

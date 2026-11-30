@@ -1,5 +1,7 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -19,8 +21,9 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-    public Cliente read(Integer id) {
-        return this.entityManager.find(Cliente.class, id);
+     public Optional<Cliente> read(Integer id) {
+        Cliente cliente = this.entityManager.find(Cliente.class, id);
+        return Optional.ofNullable(cliente);
     }
 
     @Override
@@ -30,7 +33,7 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
     @Override
     public void delete(Integer id) {
-        Cliente cliente = this.read(id);
+        Optional<Cliente> cliente = this.read(id);
         this.entityManager.remove(cliente);
     }
 

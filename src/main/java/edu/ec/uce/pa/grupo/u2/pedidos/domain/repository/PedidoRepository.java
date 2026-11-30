@@ -1,19 +1,32 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 
 public interface PedidoRepository {
 
-    //Created
+    // ==================== CREATE - JPA ====================
     public void created(Pedido pedido);
 
-    //Read
-    public Pedido read(Integer id);
+    // ===================== READ - JPA =====================
+    public Optional<Pedido> read(Integer id);
+
+    // ===================== READ - JPQL ====================
+    public Optional<Pedido> readByNumber(String numero);
+
+    public List<Pedido> readAll();
+
+    // ================= READ - NATIVE QUERY ================
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    public List<Pedido> readAllNative();
     
-    //Update
+    // ==================== UPDATE - JPA ====================
     public void update(Pedido pedido);
 
-    //Delete
+    // ==================== DELETE - JPA ====================
     public void delete(Integer id);
 
 

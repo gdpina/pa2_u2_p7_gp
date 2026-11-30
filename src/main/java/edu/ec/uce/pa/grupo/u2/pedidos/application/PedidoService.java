@@ -1,5 +1,8 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,18 +16,40 @@ public class PedidoService {
     @Inject 
     private PedidoRepository pedidoRepository;
 
+    // ==================== CREATE - JPA ====================
     public void guardar(Pedido pedido){
         this.pedidoRepository.created(pedido);
     }
 
-    public Pedido buscarPorId(Integer id){
+    // ===================== READ - JPA =====================
+    public Optional<Pedido> buscarPorId(Integer id){
         return this.pedidoRepository.read(id);
     }
 
+    // ==================== READ - JPQL =====================
+    public Optional<Pedido> buscarPorNumero(String numero) {
+        return this.pedidoRepository.readByNumber(numero);
+    }
+
+     public List<Pedido> listarTodo() {
+        return this.pedidoRepository.readAll();
+    }
+
+     // ================ READ - NATIVE QUERY =================
+    public Optional<Pedido> buscarPorNumeroNative(String numero) {
+        return this.pedidoRepository.readByNumberNative(numero);
+    }
+
+    public List<Pedido> listarTodoNative() {
+        return this.pedidoRepository.readAllNative();
+    }
+
+    // ==================== UPDATE - JPA ====================
     public void actualizar(Pedido pedido){
         this.pedidoRepository.update(pedido);
     }
 
+    // ==================== DELETE - JPA ====================
     public void eliminar(Integer id){
         this.pedidoRepository.delete(id);
     }
