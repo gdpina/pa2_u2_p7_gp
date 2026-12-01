@@ -2,7 +2,7 @@ package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
 import java.util.Optional;
 
-import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;

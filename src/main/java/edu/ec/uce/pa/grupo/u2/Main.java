@@ -69,10 +69,11 @@ public class Main implements QuarkusApplication{
 
         //DELETE(eliminar)
         this.pedidoService.eliminar(1);
-        */
+        
 
         //// ==================== READ - JPQL =====================
          // READ By Number
+         System.out.println("\nREAD - JPQL\n");
         Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("PED-0001");
 
         if (pedidoByNumber.isPresent()) {
@@ -87,6 +88,7 @@ public class Main implements QuarkusApplication{
 
         // ================ READ - NATIVE QUERY =================
         // Buscar por número
+         System.out.println("\nREAD - NATIVE QUERY\n");
         Optional<Pedido> pedidoNat = this.pedidoService.buscarPorNumeroNative("PED-0001");
 
         if (pedidoNat.isPresent()) {
@@ -98,8 +100,24 @@ public class Main implements QuarkusApplication{
         // Listar todos
         List<Pedido> listPedidoNat = this.pedidoService.listarTodoNative();
         listPedidoNat.forEach(System.out::println);
-
+        */
         
+        Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamed("PED-0001");
+
+        if (pedidoNamed.isPresent()) {
+            System.out.println("Pedido encontrado: " + pedidoNamed.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
+        
+        Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamed("Samsung");
+
+        if (pedidoNamed1.isPresent()) {
+            System.out.println("Producto encontrado: " + pedidoNamed1.get());
+        } else {
+            System.out.println("Producto no encontrado");
+        }
+
         return 0;
     }
 
