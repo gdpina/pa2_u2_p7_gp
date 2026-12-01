@@ -23,11 +23,9 @@ public interface PedidoRepository {
 
     public List<Pedido> readAllNative();
 
-    //====================
+    //====================READ - NAMED QUERY ================
 
     public Optional<Pedido> readByNumberNamed(String numero);
-
-    public List<Pedido> readAllNamed();
 
     public Optional<Pedido> readByProductNamed(String producto);
     
