@@ -102,7 +102,7 @@ public class Main implements QuarkusApplication{
         listPedidoNat.forEach(System.out::println);
         */
         
-        Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamed("PED-0001");
+        Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamedNative("PED-0001");
 
         if (pedidoNamed.isPresent()) {
             System.out.println("Pedido encontrado: " + pedidoNamed.get());
@@ -110,7 +110,7 @@ public class Main implements QuarkusApplication{
             System.out.println("Pedido no encontrado");
         }
         
-        Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamed("Samsung");
+        Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamedNative("Samsung");
 
         if (pedidoNamed1.isPresent()) {
             System.out.println("Producto encontrado: " + pedidoNamed1.get());

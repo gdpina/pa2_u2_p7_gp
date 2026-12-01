@@ -44,6 +44,7 @@ public class PedidoService {
         return this.pedidoRepository.readAllNative();
     }
 
+    //===============NAMED===================
      public Optional<Pedido> buscarPorNumeroNamed(String numero) {
         return this.pedidoRepository.readByNumberNamed(numero);
     }
@@ -51,6 +52,16 @@ public class PedidoService {
      public Optional<Pedido> buscarPorProductoNamed(String producto) {
         return this.pedidoRepository.readByProductNamed(producto);
     }
+
+    //======== NAMED NATIVE
+    public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
+        return this.pedidoRepository.readByNumberNamedNative(numero);
+    }
+
+     public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
+        return this.pedidoRepository.readByProductNamedNative(producto);
+    }
+
 
     // ==================== UPDATE - JPA ====================
     public void actualizar(Pedido pedido){
