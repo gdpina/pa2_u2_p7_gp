@@ -8,6 +8,7 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.EmpleadoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -37,7 +38,26 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository{
 
     @Override
     public List<Empleado> readAll() {
-        return null;
+        TypedQuery<Empleado> query = this.entityManager.createQuery(
+                "SELECT e FROM Empleado e", Empleado.class);
+        return query.getResultList();
+    }
+
+    // READ - NATIVE QUERY
+    @Override
+    public Optional<Empleado> readByCedulaNative(String cedula) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM empleados e WHERE e.empl_cedula = :valor", Empleado.class);
+        query.setParameter("valor", cedula);
+        Empleado resultado = (Empleado) query.getSingleResultOrNull();
+        return Optional.ofNullable(resultado);
+    }
+
+    @Override
+    public List<Empleado> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM empleados", Empleado.class);
+        return query.getResultList();
     }
 
     @Override

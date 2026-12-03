@@ -14,31 +14,44 @@ import jakarta.transaction.Transactional;
 @Transactional 
 public class VentaService {
 
-    @Inject 
+     @Inject
     private VentaRepository ventaRepository;
 
-    public void guardar(Venta venta){
+    // CREATE - JPA
+    public void guardar(Venta venta) {
         this.ventaRepository.created(venta);
     }
 
+    // READ - JPA
     public Optional<Venta> buscarPorId(Integer id) {
         return this.ventaRepository.read(id);
     }
 
-    public Optional<Venta> buscarPorNumero(String numeroVenta) {
+    // READ - JPQL
+    public Optional<Venta> buscarPorNumber(String numeroVenta) {
         return this.ventaRepository.readByNumber(numeroVenta);
     }
 
-    public List<Venta> buscarTodos() {
+    public List<Venta> listarTodo() {
         return this.ventaRepository.readAll();
     }
 
-    public void actualizar(Venta venta){
+    // READ - NATIVE QUERY
+    public Optional<Venta> buscarPorNumberNative(String numeroVenta) {
+        return this.ventaRepository.readByNumberNative(numeroVenta);
+    }
+
+    public List<Venta> listarTodoNative() {
+        return this.ventaRepository.readAllNative();
+    }
+
+    // UPDATE - JPA
+    public void actualizar(Venta venta) {
         this.ventaRepository.update(venta);
     }
 
-    public void eliminar(Integer id){
+    // DELETE - JPA
+    public void eliminar(Integer id) {
         this.ventaRepository.delete(id);
     }
-
 }

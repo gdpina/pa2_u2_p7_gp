@@ -8,6 +8,7 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.DistribuidorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -38,7 +39,26 @@ public class DistribuidorRepositoryImpl implements DistribuidorRepository{
 
     @Override
     public List<Distribuidor> readAll() {
-        return null;
+        TypedQuery<Distribuidor> query = this.entityManager.createQuery(
+                "SELECT d FROM Distribuidor d", Distribuidor.class);
+        return query.getResultList();
+    }
+
+    // READ - NATIVE QUERY
+    @Override
+    public Optional<Distribuidor> readByRucNative(String ruc) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM distribuidores d WHERE d.dist_ruc = :valor", Distribuidor.class);
+        query.setParameter("valor", ruc);
+        Distribuidor resultado = (Distribuidor) query.getSingleResultOrNull();
+        return Optional.ofNullable(resultado);
+    }
+
+    @Override
+    public List<Distribuidor> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM distribuidores", Distribuidor.class);
+        return query.getResultList();
     }
 
     @Override

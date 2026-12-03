@@ -14,30 +14,44 @@ import jakarta.transaction.Transactional;
 @Transactional 
 public class ProductoService {
 
-    @Inject 
+   @Inject
     private ProductoRepository productoRepository;
 
-    public void guardar(Producto producto){
-        this.productoRepository.created(producto);;
+    // CREATE - JPA
+    public void guardar(Producto producto) {
+        this.productoRepository.created(producto);
     }
 
+    // READ - JPA
     public Optional<Producto> buscarPorId(Integer id) {
         return this.productoRepository.read(id);
     }
 
-    public Optional<Producto> buscarPorNombre(String nombre) {
+    // READ - JPQL
+    public Optional<Producto> buscarPorName(String nombre) {
         return this.productoRepository.readByName(nombre);
     }
 
-    public List<Producto> buscarTodos() {
+    public List<Producto> listarTodo() {
         return this.productoRepository.readAll();
     }
 
-    public void actualizar(Producto producto){
+    // READ - NATIVE QUERY
+    public Optional<Producto> buscarPorNameNative(String nombre) {
+        return this.productoRepository.readByNameNative(nombre);
+    }
+
+    public List<Producto> listarTodoNative() {
+        return this.productoRepository.readAllNative();
+    }
+
+    // UPDATE - JPA
+    public void actualizar(Producto producto) {
         this.productoRepository.update(producto);
     }
 
-    public void eliminar(Integer id){
+    // DELETE - JPA
+    public void eliminar(Integer id) {
         this.productoRepository.delete(id);
     }
 }

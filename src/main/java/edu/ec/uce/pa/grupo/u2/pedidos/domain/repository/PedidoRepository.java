@@ -7,23 +7,23 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 
 public interface PedidoRepository {
 
-    //Created
+    // CREATE - JPA
     public void created(Pedido pedido);
-   
-    //READ POR ID
+
+    // READ - JPA
     public Optional<Pedido> read(Integer id);
 
-    //READ POR ID
-    public Optional<Pedido> readByNumber(String numero);
-    
-    //READ POR ID
-    public List<Pedido> readAll(Integer id);
-    
-    //Update
+    // READ - JPQL
+    public Optional<Pedido> readByNumero(String numero);
+    public List<Pedido> readAll();
+
+    // READ - NATIVE QUERY
+    public Optional<Pedido> readByNumeroNative(String numero);
+    public List<Pedido> readAllNative();
+
+    // UPDATE - JPA
     public void update(Pedido pedido);
 
-    //Delete
+    // DELETE - JPA
     public void delete(Integer id);
-
-
 }

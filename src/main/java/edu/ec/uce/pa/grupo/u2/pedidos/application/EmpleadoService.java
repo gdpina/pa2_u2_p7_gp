@@ -14,31 +14,44 @@ import jakarta.transaction.Transactional;
 @Transactional 
 public class EmpleadoService {
 
-    @Inject 
+     @Inject
     private EmpleadoRepository empleadoRepository;
 
-    public void guardar(Empleado empleado){
-        this.empleadoRepository.created(empleado);;
+    // CREATE - JPA
+    public void guardar(Empleado empleado) {
+        this.empleadoRepository.created(empleado);
     }
 
+    // READ - JPA
     public Optional<Empleado> buscarPorId(Integer id) {
         return this.empleadoRepository.read(id);
     }
 
+    // READ - JPQL
     public Optional<Empleado> buscarPorCedula(String cedula) {
         return this.empleadoRepository.readByCedula(cedula);
     }
 
-    public List<Empleado> buscarTodos() {
+    public List<Empleado> listarTodo() {
         return this.empleadoRepository.readAll();
     }
 
-    public void actualizar(Empleado empleado){
+    // READ - NATIVE QUERY
+    public Optional<Empleado> buscarPorCedulaNative(String cedula) {
+        return this.empleadoRepository.readByCedulaNative(cedula);
+    }
+
+    public List<Empleado> listarTodoNative() {
+        return this.empleadoRepository.readAllNative();
+    }
+
+    // UPDATE - JPA
+    public void actualizar(Empleado empleado) {
         this.empleadoRepository.update(empleado);
     }
 
-    public void eliminar(Integer id){
-        this.empleadoRepository.delete(id);;
+    // DELETE - JPA
+    public void eliminar(Integer id) {
+        this.empleadoRepository.delete(id);
     }
-
 }

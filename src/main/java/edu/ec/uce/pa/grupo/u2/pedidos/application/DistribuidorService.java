@@ -14,31 +14,44 @@ import jakarta.transaction.Transactional;
 @Transactional 
 public class DistribuidorService {
 
-    @Inject 
+     @Inject
     private DistribuidorRepository distribuidorRepository;
 
-    public void guardar(Distribuidor distribuidor){
+    // CREATE - JPA
+    public void guardar(Distribuidor distribuidor) {
         this.distribuidorRepository.created(distribuidor);
     }
 
+    // READ - JPA
     public Optional<Distribuidor> buscarPorId(Integer id) {
         return this.distribuidorRepository.read(id);
     }
 
+    // READ - JPQL
     public Optional<Distribuidor> buscarPorRuc(String ruc) {
         return this.distribuidorRepository.readByRuc(ruc);
     }
 
-    public List<Distribuidor> buscarTodos() {
+    public List<Distribuidor> listarTodo() {
         return this.distribuidorRepository.readAll();
     }
 
-    public void actualizar(Distribuidor distribuidor){
+    // READ - NATIVE QUERY
+    public Optional<Distribuidor> buscarPorRucNative(String ruc) {
+        return this.distribuidorRepository.readByRucNative(ruc);
+    }
+
+    public List<Distribuidor> listarTodoNative() {
+        return this.distribuidorRepository.readAllNative();
+    }
+
+    // UPDATE - JPA
+    public void actualizar(Distribuidor distribuidor) {
         this.distribuidorRepository.update(distribuidor);
     }
 
-    public void eliminar(Integer id){
+    // DELETE - JPA
+    public void eliminar(Integer id) {
         this.distribuidorRepository.delete(id);
     }
-
 }

@@ -13,30 +13,44 @@ import jakarta.transaction.Transactional;
 @Transactional 
 public class ClienteService {
 
-    @Inject 
+    @Inject
     private ClienteRepository clienteRepository;
 
-    public void guardar(Cliente cliente){
-       this.clienteRepository.created(cliente);
+    // CREATE - JPA
+    public void guardar(Cliente cliente) {
+        this.clienteRepository.created(cliente);
     }
 
+    // READ - JPA
     public Optional<Cliente> buscarPorId(Integer id) {
         return this.clienteRepository.read(id);
     }
 
+    // READ - JPQL
     public Optional<Cliente> buscarPorCedula(String cedula) {
         return this.clienteRepository.readByCedula(cedula);
     }
 
-    public List<Cliente> buscarTodos() {
-       return this.clienteRepository.readAll();
+    public List<Cliente> listarTodo() {
+        return this.clienteRepository.readAll();
     }
 
-    public void actualizar(Cliente cliente){
+    // READ - NATIVE QUERY
+    public Optional<Cliente> buscarPorCedulaNative(String cedula) {
+        return this.clienteRepository.readByCedulaNative(cedula);
+    }
+
+    public List<Cliente> listarTodoNative() {
+        return this.clienteRepository.readAllNative();
+    }
+
+    // UPDATE - JPA
+    public void actualizar(Cliente cliente) {
         this.clienteRepository.update(cliente);
     }
 
-    public void eliminar(Integer id){
+    // DELETE - JPA
+    public void eliminar(Integer id) {
         this.clienteRepository.delete(id);
     }
 }

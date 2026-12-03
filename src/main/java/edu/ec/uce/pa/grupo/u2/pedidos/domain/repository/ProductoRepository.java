@@ -7,19 +7,23 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 
 public interface ProductoRepository {
 
-     //Created
+    // CREATE - JPA
     public void created(Producto producto);
 
-    //Read
+    // READ - JPA
     public Optional<Producto> read(Integer id);
 
+    // READ - JPQL
     public Optional<Producto> readByName(String nombre);
-
     public List<Producto> readAll();
-    
-    //Update
+
+    // READ - NATIVE QUERY
+    public Optional<Producto> readByNameNative(String nombre);
+    public List<Producto> readAllNative();
+
+    // UPDATE - JPA
     public void update(Producto producto);
 
-    //Delete
+    // DELETE - JPA
     public void delete(Integer id);
 }

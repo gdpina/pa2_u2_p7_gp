@@ -7,19 +7,23 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 
 public interface ClienteRepository {
 
-    //Created
+    // CREATE - JPA
     public void created(Cliente cliente);
 
-    //READ
+    // READ - JPA
     public Optional<Cliente> read(Integer id);
 
+    // READ - JPQL
     public Optional<Cliente> readByCedula(String cedula);
-
     public List<Cliente> readAll();
-    
-    //Update
+
+    // READ - NATIVE QUERY
+    public Optional<Cliente> readByCedulaNative(String cedula);
+    public List<Cliente> readAllNative();
+
+    // UPDATE - JPA
     public void update(Cliente cliente);
 
-    //Delete
+    // DELETE - JPA
     public void delete(Integer id);
 }

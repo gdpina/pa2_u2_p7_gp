@@ -7,20 +7,23 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Venta;
 
 public interface VentaRepository {
 
-     //Created
+     // CREATE - JPA
     public void created(Venta venta);
 
-    //Read
+    // READ - JPA
     public Optional<Venta> read(Integer id);
 
+    // READ - JPQL
     public Optional<Venta> readByNumber(String numeroVenta);
-
     public List<Venta> readAll();
-    
-    //Update
+
+    // READ - NATIVE QUERY
+    public Optional<Venta> readByNumberNative(String numeroVenta);
+    public List<Venta> readAllNative();
+
+    // UPDATE - JPA
     public void update(Venta venta);
 
-    //Delete
+    // DELETE - JPA
     public void delete(Integer id);
-
 }

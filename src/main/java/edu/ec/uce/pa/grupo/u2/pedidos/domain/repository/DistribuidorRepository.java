@@ -7,20 +7,23 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Distribuidor;
 
 public interface DistribuidorRepository {
 
-     //Created
+    // CREATE - JPA
     public void created(Distribuidor distribuidor);
 
-    //READ
+    // READ - JPA
     public Optional<Distribuidor> read(Integer id);
 
+    // READ - JPQL
     public Optional<Distribuidor> readByRuc(String ruc);
-
     public List<Distribuidor> readAll();
 
-    //Update
+    // READ - NATIVE QUERY
+    public Optional<Distribuidor> readByRucNative(String ruc);
+    public List<Distribuidor> readAllNative();
+
+    // UPDATE - JPA
     public void update(Distribuidor distribuidor);
 
-    //Delete
+    // DELETE - JPA
     public void delete(Integer id);
-
 }

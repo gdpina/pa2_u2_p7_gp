@@ -6,20 +6,24 @@ import java.util.Optional;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Empleado;
 
 public interface EmpleadoRepository {
-
-     //Created
+    
+    // CREATE - JPA
     public void created(Empleado empleado);
 
-    //READ 
+    // READ - JPA
     public Optional<Empleado> read(Integer id);
 
+    // READ - JPQL
     public Optional<Empleado> readByCedula(String cedula);
-
     public List<Empleado> readAll();
-    
-    //Update
+
+    // READ - NATIVE QUERY
+    public Optional<Empleado> readByCedulaNative(String cedula);
+    public List<Empleado> readAllNative();
+
+    // UPDATE - JPA
     public void update(Empleado empleado);
 
-    //Delete
+    // DELETE - JPA
     public void delete(Integer id);
 }

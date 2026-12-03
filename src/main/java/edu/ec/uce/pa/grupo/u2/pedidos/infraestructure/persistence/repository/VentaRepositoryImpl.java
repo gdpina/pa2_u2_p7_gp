@@ -8,6 +8,7 @@ import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.VentaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -35,11 +36,29 @@ public class VentaRepositoryImpl implements VentaRepository{
         return Optional.ofNullable(query.getSingleResultOrNull());
     }
 
-    @Override
+   @Override
     public List<Venta> readAll() {
-        return null;
+        TypedQuery<Venta> query = this.entityManager.createQuery(
+                "SELECT v FROM Venta v", Venta.class);
+        return query.getResultList();
     }
 
+    // READ - NATIVE QUERY
+    @Override
+    public Optional<Venta> readByNumberNative(String numeroVenta) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM ventas v WHERE v.vent_numeroVenta = :valor", Venta.class);
+        query.setParameter("valor", numeroVenta);
+        Venta resultado = (Venta) query.getSingleResultOrNull();
+        return Optional.ofNullable(resultado);
+    }
+
+    @Override
+    public List<Venta> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM ventas", Venta.class);
+        return query.getResultList();
+    }
     @Override
     public void update(Venta venta) {
         this.entityManager.merge(venta);
