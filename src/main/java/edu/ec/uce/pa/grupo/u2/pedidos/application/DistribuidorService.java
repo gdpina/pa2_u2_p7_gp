@@ -1,6 +1,9 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.application;
 
 
+import java.util.List;
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Distribuidor;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.DistribuidorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -18,8 +21,16 @@ public class DistribuidorService {
         this.distribuidorRepository.created(distribuidor);
     }
 
-    public Distribuidor buscarPorId(Integer id){
+    public Optional<Distribuidor> buscarPorId(Integer id) {
         return this.distribuidorRepository.read(id);
+    }
+
+    public Optional<Distribuidor> buscarPorRuc(String ruc) {
+        return this.distribuidorRepository.readByRuc(ruc);
+    }
+
+    public List<Distribuidor> buscarTodos() {
+        return this.distribuidorRepository.readAll();
     }
 
     public void actualizar(Distribuidor distribuidor){

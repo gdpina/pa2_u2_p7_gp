@@ -1,10 +1,14 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Empleado;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.EmpleadoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class EmpleadoRepositoryImpl implements EmpleadoRepository{
@@ -17,9 +21,23 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository{
         this.entityManager.persist(empleado);    
     }
 
+   @Override
+    public Optional<Empleado> read(Integer id) {
+        Empleado empleado = this.entityManager.find(Empleado.class, id);
+        return Optional.ofNullable(empleado);
+    }
+
     @Override
-    public Empleado read(Integer id) {
-        return this.entityManager.find(Empleado.class, id);
+    public Optional<Empleado> readByCedula(String cedula) {
+        TypedQuery<Empleado> query = this.entityManager
+                .createQuery("SELECT e FROM Empleado e WHERE e.cedula = :cedulaVariable", Empleado.class);
+        query.setParameter("cedulaVariable", cedula);
+        return Optional.ofNullable(query.getSingleResultOrNull());
+    }
+
+    @Override
+    public List<Empleado> readAll() {
+        return null;
     }
 
     @Override
@@ -29,8 +47,8 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository{
 
     @Override
     public void delete(Integer id) {
-        Empleado empleado = this.read(id);
-        this.entityManager.remove(empleado);
+        Optional<Empleado> empleado = this.read(id);
+        empleado.ifPresent(this.entityManager::remove);
     }
 
 }

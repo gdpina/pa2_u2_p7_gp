@@ -1,10 +1,14 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Venta;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.VentaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class VentaRepositoryImpl implements VentaRepository{
@@ -18,8 +22,22 @@ public class VentaRepositoryImpl implements VentaRepository{
     }
 
     @Override
-    public Venta read(Integer id) {
-        return this.entityManager.find(Venta.class, id);
+    public Optional<Venta> read(Integer id) {
+        Venta venta = this.entityManager.find(Venta.class, id);
+        return Optional.ofNullable(venta);
+    }
+
+    @Override
+    public Optional<Venta> readByNumber(String numeroVenta) {
+        TypedQuery<Venta> query = this.entityManager
+                .createQuery("SELECT v FROM Venta v WHERE v.numeroVenta = :numeroVariable", Venta.class);
+        query.setParameter("numeroVariable", numeroVenta);
+        return Optional.ofNullable(query.getSingleResultOrNull());
+    }
+
+    @Override
+    public List<Venta> readAll() {
+        return null;
     }
 
     @Override
@@ -29,8 +47,8 @@ public class VentaRepositoryImpl implements VentaRepository{
 
     @Override
     public void delete(Integer id) {
-        Venta venta = this.read(id);
-        this.entityManager.remove(venta);
+        Optional<Venta> venta = this.read(id);
+        venta.ifPresent(this.entityManager::remove);
     }
 
 

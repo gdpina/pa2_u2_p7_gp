@@ -1,10 +1,14 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import edu.ec.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class ProductoRepositoryImpl implements ProductoRepository{
@@ -18,8 +22,22 @@ public class ProductoRepositoryImpl implements ProductoRepository{
     }
 
     @Override
-    public Producto read(Integer id) {
-        return this.entityManager.find(Producto.class, id);
+    public Optional<Producto> read(Integer id) {
+        Producto producto = this.entityManager.find(Producto.class, id);
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByName(String nombre) {
+        TypedQuery<Producto> query = this.entityManager
+                .createQuery("SELECT p FROM Producto p WHERE p.nombre = :nombreVariable", Producto.class);
+        query.setParameter("nombreVariable", nombre);
+        return Optional.ofNullable(query.getSingleResultOrNull());
+    }
+
+    @Override
+    public List<Producto> readAll() {
+        return null;
     }
 
     @Override
@@ -29,8 +47,8 @@ public class ProductoRepositoryImpl implements ProductoRepository{
 
     @Override
     public void delete(Integer id) {
-        Producto producto = this.read(id);
-        this.entityManager.remove(producto);
+        Optional<Producto> producto = this.read(id);
+        producto.ifPresent(this.entityManager::remove);
     }
 
 }
