@@ -58,10 +58,19 @@ public class PedidoService {
         return this.pedidoRepository.readByNumberNamedNative(numero);
     }
 
-     public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
+    public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
         return this.pedidoRepository.readByProductNamedNative(producto);
     }
 
+    //CRITERIA
+
+    public Optional<Pedido> buscarPorNumeroCriteria(String numero){
+        return this.pedidoRepository.readByNumberCriteria(numero);
+    }
+
+    public  List<Pedido> buscarTodoCriteria(String numero, String producto, double precioMinimo){
+        return this.pedidoRepository.readAllFiltros(numero, producto, precioMinimo);
+    }
 
     // ==================== UPDATE - JPA ====================
     public void actualizar(Pedido pedido){

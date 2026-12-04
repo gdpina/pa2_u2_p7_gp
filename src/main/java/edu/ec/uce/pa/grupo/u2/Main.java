@@ -102,22 +102,24 @@ public class Main implements QuarkusApplication{
         listPedidoNat.forEach(System.out::println);
         */
         
-        Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamedNative("PED-0001");
+       // ==================== CRITERIA - PEDIDO ====================
 
-        if (pedidoNamed.isPresent()) {
-            System.out.println("Pedido encontrado: " + pedidoNamed.get());
-        } else {
-            System.out.println("Pedido no encontrado");
-        }
-        
-        Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamedNative("Samsung");
+    // READ By Number Criteria
+    Optional<Pedido> pedidoCriteria = this.pedidoService.buscarPorNumeroCriteria("PED-0001");
+    if (pedidoCriteria.isPresent()) {
+        System.out.println("Pedido encontrado: " + pedidoCriteria.get());
+    } else {
+        System.out.println("Pedido no encontrado");
+    }
 
-        if (pedidoNamed1.isPresent()) {
-            System.out.println("Producto encontrado: " + pedidoNamed1.get());
-        } else {
-            System.out.println("Producto no encontrado");
-        }
-
+    // READ All Filtros Criteria
+    List<Pedido> pedidosCriteria = this.pedidoService.buscarTodoCriteria("PED-0001", "Samsung", 100.00);
+    if (!pedidosCriteria.isEmpty()) {
+        System.out.println("Pedidos encontrados:");
+        pedidosCriteria.forEach(System.out::println);
+    } else {
+        System.out.println("No se encontraron pedidos");
+    }
         return 0;
     }
 

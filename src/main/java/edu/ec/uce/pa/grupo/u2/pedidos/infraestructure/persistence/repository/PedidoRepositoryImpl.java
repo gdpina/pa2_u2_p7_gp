@@ -1,5 +1,6 @@
 package edu.ec.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,6 +12,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped 
 public class PedidoRepositoryImpl implements PedidoRepository{
@@ -106,27 +111,94 @@ public class PedidoRepositoryImpl implements PedidoRepository{
     }
 
     
-@Override
-public Optional<Pedido> readByNumberNamedNative(String numero) {
-   TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumeroNamedNative", Pedido.class );
-    miQuery.setParameter("numero", numero);
-    Pedido pedido = null;
-    if (!miQuery.getResultList().isEmpty()) {
-        pedido = miQuery.getResultList().get(0);
+    @Override
+    public Optional<Pedido> readByNumberNamedNative(String numero) {
+    TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumeroNamedNative", Pedido.class );
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
     }
-    return Optional.ofNullable(pedido);
-}
 
-@Override
-public Optional<Pedido> readByProductNamedNative(String producto) {
-    TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProductoNamedNative", Pedido.class);
-    miQuery.setParameter("producto", producto);
-    Pedido pedido = null;
-    if (!miQuery.getResultList().isEmpty()) {
-        pedido = miQuery.getResultList().get(0);
+    @Override
+    public Optional<Pedido> readByProductNamedNative(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProductoNamedNative", Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
     }
-    return Optional.ofNullable(pedido);
-}
 
+    @Override
+    public Optional<Pedido> readByNumberCriteria(String numero) {
+
+        // 1.Creamos la Clase que va a construir la consulta
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+
+        // 2. Definir qué me va a responder la consulta
+        CriteriaQuery<Pedido> myQuery = myBuilder.createQuery(Pedido.class);
+
+        // 3. Definimos la tabla a la que vamos a consultar
+        Root<Pedido> entidad = myQuery.from(Pedido.class);
+
+        // 4. Definimos las condiciones de la consulta
+        // Cada condición es un predicado, y se puede concatenar con and() o or()
+            
+        Predicate condicion = myBuilder.equal(entidad.get("numero"), numero);
+
+        // 5. Definimos el SELECT de la consulta
+        myQuery.select(entidad).where(condicion);
+
+        TypedQuery<Pedido> query = this.entityManager.createQuery(myQuery);
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()) {
+            pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo) {
+     // 1.Creamos la Clase que va a construir la consulta
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+
+        // 2. Definir qué me va a responder la consulta
+        CriteriaQuery<Pedido> myQuery = myBuilder.createQuery(Pedido.class);
+
+        // 3. Definimos la tabla a la que vamos a consultar
+        Root<Pedido> entidad = myQuery.from(Pedido.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if(numero != null){
+
+        //numero = numero
+        Predicate condicionNumero = myBuilder.equal(entidad.get("numero"), numero);
+        condiciones.add(condicionNumero);
+        }
+
+        if(producto != null){
+        //producto like %producto%
+        Predicate condicionProducto = myBuilder.like(entidad.get("producto"), "%" + producto + "%");
+        condiciones.add(condicionProducto);
+        }
+
+        if(precioMinimo != null){
+        //precio >= precioMinimo
+        Predicate condicionPrecio = myBuilder.greaterThanOrEqualTo(entidad.get("precio"), precioMinimo);
+        condiciones.add(condicionPrecio);
+        }
+        // 5. Definimos el SELECT de la consulta
+        myQuery.select(entidad).where(condiciones);
+
+        TypedQuery<Pedido> query = this.entityManager.createQuery(myQuery);
+        
+        return query.getResultList() ;
+
+  }
 
 }
