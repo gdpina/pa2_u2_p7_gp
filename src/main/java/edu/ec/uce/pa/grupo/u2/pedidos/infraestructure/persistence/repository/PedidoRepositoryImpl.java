@@ -73,5 +73,28 @@ public class PedidoRepositoryImpl implements PedidoRepository{
         return query.getResultList();
     }
 
+    // READ - NAMED QUERY
+    @Override
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamed(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
 
 }

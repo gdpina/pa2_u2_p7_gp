@@ -61,6 +61,29 @@ public class DistribuidorRepositoryImpl implements DistribuidorRepository{
         return query.getResultList();
     }
 
+     // READ - NAMED QUERY
+    @Override
+    public Optional<Distribuidor> readByRucNamed(String ruc) {
+        TypedQuery<Distribuidor> miQuery = this.entityManager.createNamedQuery("Distribuidor.buscarPorRuc", Distribuidor.class);
+        miQuery.setParameter("ruc", ruc);
+        Distribuidor distribuidor = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            distribuidor = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(distribuidor);
+    }
+
+    @Override
+    public Optional<Distribuidor> readByNombreNamed(String nombre) {
+        TypedQuery<Distribuidor> miQuery = this.entityManager.createNamedQuery("Distribuidor.buscarPorNombre", Distribuidor.class);
+        miQuery.setParameter("nombre", nombre);
+        Distribuidor distribuidor = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            distribuidor = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(distribuidor);
+    }
+    
     @Override
     public void update(Distribuidor distribuidor) {
         this.entityManager.merge(distribuidor);

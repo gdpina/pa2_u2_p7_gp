@@ -21,6 +21,10 @@ public interface VentaRepository {
     public Optional<Venta> readByNumberNative(String numeroVenta);
     public List<Venta> readAllNative();
 
+    // READ - NAMED QUERY
+    public Optional<Venta> readByNumeroNamed(String numeroVenta);
+    public Optional<Venta> readByEstadoNamed(String estado);
+
     // UPDATE - JPA
     public void update(Venta venta);
 

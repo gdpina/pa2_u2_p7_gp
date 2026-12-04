@@ -7,6 +7,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+
+@NamedQueries({
+    @NamedQuery(name = "Empleado.buscarPorCedula",query = "SELECT e FROM Empleado e WHERE e.cedula = :cedula"),
+    @NamedQuery(name = "Empleado.buscarPorNombre",query = "SELECT e FROM Empleado e WHERE e.nombre = :nombre")
+})
 
 @Entity //que esta clase es administrada por Jakarta Persistence API
 @Table(name = "empleados") 

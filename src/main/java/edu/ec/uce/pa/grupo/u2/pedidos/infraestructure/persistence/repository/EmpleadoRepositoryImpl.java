@@ -60,6 +60,30 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository{
         return query.getResultList();
     }
 
+    // READ - NAMED QUERY
+    @Override
+    public Optional<Empleado> readByCedulaNamed(String cedula) {
+        TypedQuery<Empleado> miQuery = this.entityManager.createNamedQuery("Empleado.buscarPorCedula", Empleado.class);
+        miQuery.setParameter("cedula", cedula);
+        Empleado empleado = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            empleado = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(empleado);
+    }
+
+    @Override
+    public Optional<Empleado> readByNombreNamed(String nombre) {
+        TypedQuery<Empleado> miQuery = this.entityManager.createNamedQuery("Empleado.buscarPorNombre", Empleado.class);
+        miQuery.setParameter("nombre", nombre);
+        Empleado empleado = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            empleado = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(empleado);
+    }
+
+
     @Override
     public void update(Empleado empleado) {
         this.entityManager.merge(empleado);

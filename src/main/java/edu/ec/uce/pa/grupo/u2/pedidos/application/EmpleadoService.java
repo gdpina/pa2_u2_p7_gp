@@ -45,6 +45,15 @@ public class EmpleadoService {
         return this.empleadoRepository.readAllNative();
     }
 
+    // READ - NAMED QUERY
+    public Optional<Empleado> buscarPorCedulaNamed(String cedula) {
+        return this.empleadoRepository.readByCedulaNamed(cedula);
+    }
+
+    public Optional<Empleado> buscarPorNombreNamed(String nombre) {
+        return this.empleadoRepository.readByNombreNamed(nombre);
+    }
+
     // UPDATE - JPA
     public void actualizar(Empleado empleado) {
         this.empleadoRepository.update(empleado);

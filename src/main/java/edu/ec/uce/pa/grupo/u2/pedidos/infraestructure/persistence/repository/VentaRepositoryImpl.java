@@ -59,6 +59,30 @@ public class VentaRepositoryImpl implements VentaRepository{
                 "SELECT * FROM ventas", Venta.class);
         return query.getResultList();
     }
+
+    // READ - NAMED QUERY
+    @Override
+    public Optional<Venta> readByNumeroNamed(String numeroVenta) {
+        TypedQuery<Venta> miQuery = this.entityManager.createNamedQuery("Venta.buscarPorNumero", Venta.class);
+        miQuery.setParameter("numeroVenta", numeroVenta);
+        Venta venta = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            venta = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(venta);
+    }
+
+    @Override
+    public Optional<Venta> readByEstadoNamed(String estado) {
+        TypedQuery<Venta> miQuery = this.entityManager.createNamedQuery("Venta.buscarPorEstado", Venta.class);
+        miQuery.setParameter("estado", estado);
+        Venta venta = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            venta = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(venta);
+    }
+    
     @Override
     public void update(Venta venta) {
         this.entityManager.merge(venta);
