@@ -83,6 +83,32 @@ public class DistribuidorRepositoryImpl implements DistribuidorRepository{
         }
         return Optional.ofNullable(distribuidor);
     }
+
+    // ============== READ - NAMED NATIVE QUERY ============
+
+    @Override
+    public Optional<Distribuidor> readByRucNamedNative(String ruc) {
+        TypedQuery<Distribuidor> miQuery = this.entityManager.createNamedQuery(
+            "Distribuidor.buscarPorRucNamedNative", Distribuidor.class);
+        miQuery.setParameter("ruc", ruc);
+        Distribuidor distribuidor = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            distribuidor = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(distribuidor);
+    }
+
+    @Override
+    public Optional<Distribuidor> readByNombreNamedNative(String nombre) {
+        TypedQuery<Distribuidor> miQuery = this.entityManager.createNamedQuery(
+            "Distribuidor.buscarPorNombreNamedNative", Distribuidor.class);
+        miQuery.setParameter("nombre", nombre);
+        Distribuidor distribuidor = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            distribuidor = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(distribuidor);
+    }
     
     @Override
     public void update(Distribuidor distribuidor) {

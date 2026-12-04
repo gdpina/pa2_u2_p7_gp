@@ -25,6 +25,10 @@ public interface ClienteRepository {
     public Optional<Cliente> readByCedulaNamed(String cedula);
     public Optional<Cliente> readByNombreNamed(String nombre);
 
+    // READ - NAMED NATIVE QUERY
+    public Optional<Cliente> readByCedulaNamedNative(String cedula);
+    public Optional<Cliente> readByNombreNamedNative(String nombre);
+
     // UPDATE - JPA
     public void update(Cliente cliente);
 

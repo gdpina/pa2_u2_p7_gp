@@ -25,6 +25,11 @@ public interface ProductoRepository {
     public Optional<Producto> readByNombreNamed(String nombre);
     public Optional<Producto> readByPresentacionNamed(String presentacion);
 
+
+    // READ - NAMED NATIVE QUERY
+    public Optional<Producto> readByNombreNamedNative(String nombre);
+    public Optional<Producto> readByPresentacionNamedNative(String presentacion);
+
     // UPDATE - JPA
     public void update(Producto producto);
 

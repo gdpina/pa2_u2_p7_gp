@@ -82,6 +82,31 @@ public class VentaRepositoryImpl implements VentaRepository{
         }
         return Optional.ofNullable(venta);
     }
+
+    // ============== READ - NAMED NATIVE QUERY ============
+    @Override
+    public Optional<Venta> readByNumeroNamedNative(String numeroVenta) {
+        TypedQuery<Venta> miQuery = this.entityManager.createNamedQuery(
+            "Venta.buscarPorNumeroNamedNative", Venta.class);
+        miQuery.setParameter("numeroVenta", numeroVenta);
+        Venta venta = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            venta = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(venta);
+    }
+
+    @Override
+    public Optional<Venta> readByEstadoNamedNative(String estado) {
+        TypedQuery<Venta> miQuery = this.entityManager.createNamedQuery(
+            "Venta.buscarPorEstadoNamedNative", Venta.class);
+        miQuery.setParameter("estado", estado);
+        Venta venta = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            venta = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(venta);
+    }
     
     @Override
     public void update(Venta venta) {

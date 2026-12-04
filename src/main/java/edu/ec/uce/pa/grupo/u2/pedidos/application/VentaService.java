@@ -53,6 +53,16 @@ public class VentaService {
     public Optional<Venta> buscarPorEstadoNamed(String estado) {
         return this.ventaRepository.readByEstadoNamed(estado);
     }
+
+    // READ - NAMED NATIVE QUERY
+
+    public Optional<Venta> buscarPorNumeroNamedNative(String numeroVenta) {
+        return this.ventaRepository.readByNumeroNamedNative(numeroVenta);
+    }
+
+    public Optional<Venta> buscarPorEstadoNamedNative(String estado) {
+        return this.ventaRepository.readByEstadoNamedNative(estado);
+    }
     
     // UPDATE - JPA
     public void actualizar(Venta venta) {

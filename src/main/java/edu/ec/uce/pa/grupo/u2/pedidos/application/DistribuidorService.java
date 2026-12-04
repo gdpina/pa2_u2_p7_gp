@@ -54,6 +54,14 @@ public class DistribuidorService {
         return this.distribuidorRepository.readByNombreNamed(nombre);
     }
 
+    // READ - NAMED NATIVE QUERY 
+    public Optional<Distribuidor> buscarPorRucNamedNative(String ruc) {
+        return this.distribuidorRepository.readByRucNamedNative(ruc);
+    }
+
+    public Optional<Distribuidor> buscarPorNombreNamedNative(String nombre) {
+        return this.distribuidorRepository.readByNombreNamedNative(nombre);
+    }
 
     // UPDATE - JPA
     public void actualizar(Distribuidor distribuidor) {

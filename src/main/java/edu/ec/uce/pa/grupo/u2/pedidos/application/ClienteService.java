@@ -52,6 +52,15 @@ public class ClienteService {
     public Optional<Cliente> buscarPorNombreNamed(String nombre) {
         return this.clienteRepository.readByNombreNamed(nombre);
     }
+
+    // ============== READ - NAMED NATIVE QUERY ============
+    public Optional<Cliente> buscarPorCedulaNamedNative(String cedula) {
+        return this.clienteRepository.readByCedulaNamedNative(cedula);
+    }
+
+    public Optional<Cliente> buscarPorNombreNamedNative(String nombre) {
+        return this.clienteRepository.readByNombreNamedNative(nombre);
+    }
     
     // UPDATE - JPA
     public void actualizar(Cliente cliente) {

@@ -25,6 +25,10 @@ public interface EmpleadoRepository {
     public Optional<Empleado> readByCedulaNamed(String cedula);
     public Optional<Empleado> readByNombreNamed(String nombre);
 
+    // READ - NAMED NATIVE QUERY
+    public Optional<Empleado> readByCedulaNamedNative(String cedula);
+    public Optional<Empleado> readByNombreNamedNative(String nombre);
+
     // UPDATE - JPA
     public void update(Empleado empleado);
 

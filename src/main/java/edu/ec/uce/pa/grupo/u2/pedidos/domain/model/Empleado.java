@@ -9,10 +9,17 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 
 @NamedQueries({
     @NamedQuery(name = "Empleado.buscarPorCedula",query = "SELECT e FROM Empleado e WHERE e.cedula = :cedula"),
     @NamedQuery(name = "Empleado.buscarPorNombre",query = "SELECT e FROM Empleado e WHERE e.nombre = :nombre")
+})
+
+@NamedNativeQueries({
+    @NamedNativeQuery(name = "Empleado.buscarPorCedulaNamedNative",query = "SELECT * FROM empleados e WHERE e.empl_cedula = :cedula",resultClass = Empleado.class),
+    @NamedNativeQuery(name = "Empleado.buscarPorNombreNamedNative",query = "SELECT * FROM empleados e WHERE e.empl_nombre = :nombre",resultClass = Empleado.class)
 })
 
 @Entity //que esta clase es administrada por Jakarta Persistence API

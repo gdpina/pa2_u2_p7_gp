@@ -51,105 +51,106 @@ public class Main implements QuarkusApplication{
     public int run(String... args) throws Exception {
         System.out.println("\nHello, Quarkus\n");
 
-        // ==================== NAMED QUERY - PEDIDO ====================
+    // ==================== NAMED NATIVE QUERY - PEDIDO ====================
 
-        Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamed("PED-0001");
-        if (pedidoNamed.isPresent()) {
-            System.out.println("Pedido encontrado: " + pedidoNamed.get());
-        } else {
-            System.out.println("Pedido no encontrado");
-        }
-
-        Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamed("Samsung");
-        if (pedidoNamed1.isPresent()) {
-            System.out.println("Producto encontrado: " + pedidoNamed1.get());
-        } else {
-            System.out.println("Producto no encontrado");
-        }
-
-        // ==================== NAMED QUERY - CLIENTE ====================
-
-        Optional<Cliente> clienteNamed = this.clienteService.buscarPorCedulaNamed("1723456789");
-        if (clienteNamed.isPresent()) {
-            System.out.println("Cliente encontrado: " + clienteNamed.get());
-        } else {
-            System.out.println("Cliente no encontrado");
-        }
-
-        Optional<Cliente> clienteNamed1 = this.clienteService.buscarPorNombreNamed("Juan");
-        if (clienteNamed1.isPresent()) {
-            System.out.println("Cliente encontrado: " + clienteNamed1.get());
-        } else {
-            System.out.println("Cliente no encontrado");
-        }
-
-        // ==================== NAMED QUERY - DISTRIBUIDOR ====================
-
-        Optional<Distribuidor> distribuidorNamed = this.distribuidorService.buscarPorRucNamed("1791234567001");
-        if (distribuidorNamed.isPresent()) {
-            System.out.println("Distribuidor encontrado: " + distribuidorNamed.get());
-        } else {
-            System.out.println("Distribuidor no encontrado");
-        }
-
-        Optional<Distribuidor> distribuidorNamed1 = this.distribuidorService.buscarPorNombreNamed("Distribuidor prueba");
-        if (distribuidorNamed1.isPresent()) {
-            System.out.println("Distribuidor encontrado: " + distribuidorNamed1.get());
-        } else {
-            System.out.println("Distribuidor no encontrado");
-        }
-
-        // ==================== NAMED QUERY - EMPLEADO ====================
-
-        Optional<Empleado> empleadoNamed = this.empleadoService.buscarPorCedulaNamed("1712345678");
-        if (empleadoNamed.isPresent()) {
-            System.out.println("Empleado encontrado: " + empleadoNamed.get());
-        } else {
-            System.out.println("Empleado no encontrado");
-        }
-
-        Optional<Empleado> empleadoNamed1 = this.empleadoService.buscarPorNombreNamed("Empleado prueba");
-        if (empleadoNamed1.isPresent()) {
-            System.out.println("Empleado encontrado: " + empleadoNamed1.get());
-        } else {
-            System.out.println("Empleado no encontrado");
-        }
-                
-        // ==================== NAMED QUERY - PRODUCTO ====================
-
-        Optional<Producto> productoNamed = this.productoService.buscarPorNombreNamed("Laptop");
-        if (productoNamed.isPresent()) {
-            System.out.println("Producto encontrado: " + productoNamed.get());
-        } else {
-            System.out.println("Producto no encontrado");
-        }
-
-        Optional<Producto> productoNamed1 = this.productoService.buscarPorPresentacionNamed("Unidad");
-        if (productoNamed1.isPresent()) {
-            System.out.println("Presentacion encontrada: " + productoNamed1.get());
-        } else {
-            System.out.println("Presentacion no encontrada");
-        }
-    
-        // ==================== NAMED QUERY - VENTA ====================
-
-        Optional<Venta> ventaNamed = this.ventaService.buscarPorNumeroNamed("VEN-0001");
-        if (ventaNamed.isPresent()) {
-            System.out.println("Venta encontrada: " + ventaNamed.get());
-        } else {
-            System.out.println("Venta no encontrada");
-        }
-
-        Optional<Venta> ventaNamed1 = this.ventaService.buscarPorEstadoNamed("PENDIENTE");
-        if (ventaNamed1.isPresent()) {
-            System.out.println("Venta encontrada: " + ventaNamed1.get());
-        } else {
-            System.out.println("Venta no encontrada");
-        }
-
-    return 0;
+    Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamedNative("PED-0001");
+    if (pedidoNamed.isPresent()) {
+        System.out.println("Pedido encontrado: " + pedidoNamed.get());
+    } else {
+        System.out.println("Pedido no encontrado");
     }
 
-        
+    Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamedNative("Samsung");
+    if (pedidoNamed1.isPresent()) {
+        System.out.println("Producto encontrado: " + pedidoNamed1.get());
+    } else {
+        System.out.println("Producto no encontrado");
+    }
+
+    // ==================== NAMED NATIVE QUERY - CLIENTE ====================
+    
+    Optional<Cliente> clienteNamed = this.clienteService.buscarPorCedulaNamedNative("1723456789");
+    if (clienteNamed.isPresent()) {
+        System.out.println("Cliente encontrado: " + clienteNamed.get());
+    } else {
+        System.out.println("Cliente no encontrado");
+    }
+
+    Optional<Cliente> clienteNamed1 = this.clienteService.buscarPorNombreNamedNative("Juan");
+    if (clienteNamed1.isPresent()) {
+        System.out.println("Cliente encontrado: " + clienteNamed1.get());
+    } else {
+        System.out.println("Cliente no encontrado");
+    }
+
+    // ==================== NAMED NATIVE QUERY - DISTRIBUIDOR ====================
+
+    Optional<Distribuidor> distribuidorNamed = this.distribuidorService.buscarPorRucNamedNative("1791234567001");
+    if (distribuidorNamed.isPresent()) {
+        System.out.println("Distribuidor encontrado: " + distribuidorNamed.get());
+    } else {
+        System.out.println("Distribuidor no encontrado");
+    }
+
+    Optional<Distribuidor> distribuidorNamed1 = this.distribuidorService.buscarPorNombreNamedNative("Distribuidor prueba");
+    if (distribuidorNamed1.isPresent()) {
+        System.out.println("Distribuidor encontrado: " + distribuidorNamed1.get());
+    } else {
+        System.out.println("Distribuidor no encontrado");
+    }
+
+    // ==================== NAMED NATIVE QUERY - EMPLEADO ====================
+
+    Optional<Empleado> empleadoNamed = this.empleadoService.buscarPorCedulaNamedNative("1712345678");
+    if (empleadoNamed.isPresent()) {
+        System.out.println("Empleado encontrado: " + empleadoNamed.get());
+    } else {
+        System.out.println("Empleado no encontrado");
+    }
+
+    Optional<Empleado> empleadoNamed1 = this.empleadoService.buscarPorNombreNamedNative("Empleado prueba");
+    if (empleadoNamed1.isPresent()) {
+        System.out.println("Empleado encontrado: " + empleadoNamed1.get());
+    } else {
+        System.out.println("Empleado no encontrado");
+    }
+    
+
+    // ==================== NAMED NATIVE QUERY - PRODUCTO ====================
+
+    Optional<Producto> productoNamed = this.productoService.buscarPorNombreNamedNative("Laptop");
+    if (productoNamed.isPresent()) {
+        System.out.println("Producto encontrado: " + productoNamed.get());
+    } else {
+        System.out.println("Producto no encontrado");
+    }
+
+    Optional<Producto> productoNamed1 = this.productoService.buscarPorPresentacionNamedNative("Unidad");
+    if (productoNamed1.isPresent()) {
+        System.out.println("Presentacion encontrada: " + productoNamed1.get());
+    } else {
+        System.out.println("Presentacion no encontrada");
+    }
+
+    // ==================== NAMED NATIVE QUERY - VENTA ====================
+
+    Optional<Venta> ventaNamed = this.ventaService.buscarPorNumeroNamedNative("VEN-0001");
+    if (ventaNamed.isPresent()) {
+        System.out.println("Venta encontrada: " + ventaNamed.get());
+    } else {
+        System.out.println("Venta no encontrada");
+    }
+
+    Optional<Venta> ventaNamed1 = this.ventaService.buscarPorEstadoNamedNative("PENDIENTE");
+    if (ventaNamed1.isPresent()) {
+        System.out.println("Venta encontrada: " + ventaNamed1.get());
+    } else {
+        System.out.println("Venta no encontrada");
+    }
+    
+return 0;
+    
+}    
+
 
 }

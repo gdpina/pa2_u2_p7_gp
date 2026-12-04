@@ -83,6 +83,31 @@ public class ProductoRepositoryImpl implements ProductoRepository{
         return Optional.ofNullable(producto);
     }
 
+    // ============== READ - NAMED NATIVE QUERY ============
+    @Override
+    public Optional<Producto> readByNombreNamedNative(String nombre) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery(
+            "Producto.buscarPorNombreNamedNative", Producto.class);
+        miQuery.setParameter("nombre", nombre);
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByPresentacionNamedNative(String presentacion) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery(
+            "Producto.buscarPorPresentacionNamedNative", Producto.class);
+        miQuery.setParameter("presentacion", presentacion);
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
     @Override
     public void update(Producto producto) {
         this.entityManager.merge(producto);

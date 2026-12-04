@@ -25,6 +25,10 @@ public interface DistribuidorRepository {
     public Optional<Distribuidor> readByRucNamed(String ruc);
     public Optional<Distribuidor> readByNombreNamed(String nombre);
 
+    // READ - NAMED NATIVE QUERY
+    public Optional<Distribuidor> readByRucNamedNative(String ruc);
+    public Optional<Distribuidor> readByNombreNamedNative(String nombre);
+
     // UPDATE - JPA
     public void update(Distribuidor distribuidor);
 

@@ -83,6 +83,31 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository{
         return Optional.ofNullable(empleado);
     }
 
+    // ============== READ - NAMED NATIVE QUERY ============
+
+    @Override
+    public Optional<Empleado> readByCedulaNamedNative(String cedula) {
+        TypedQuery<Empleado> miQuery = this.entityManager.createNamedQuery(
+            "Empleado.buscarPorCedulaNamedNative", Empleado.class);
+        miQuery.setParameter("cedula", cedula);
+        Empleado empleado = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            empleado = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(empleado);
+    }
+
+    @Override
+    public Optional<Empleado> readByNombreNamedNative(String nombre) {
+        TypedQuery<Empleado> miQuery = this.entityManager.createNamedQuery(
+            "Empleado.buscarPorNombreNamedNative", Empleado.class);
+        miQuery.setParameter("nombre", nombre);
+        Empleado empleado = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            empleado = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(empleado);
+    }
 
     @Override
     public void update(Empleado empleado) {
